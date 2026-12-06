@@ -1,6 +1,6 @@
 {
   "name": "eve-skills",
-  "version": "1.0.0",
+  "version": "1.7.2",
   "description": "EVE Skill Suite — 9 specialized Claude Code Skills for the full Palantir Foundry project lifecycle",
   "license": "MIT",
   "repository": {
