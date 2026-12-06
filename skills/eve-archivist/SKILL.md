@@ -29,7 +29,7 @@ Capture when in scope:
 - **Automation:** triggers, conditions, evaluation latency, effects, execution modes, retries, mappings.
 - **Operations:** branches, Proposals, CI/CD, SDK generation, builds, Data Health, schedules, executions, drift.
 - **Governance:** Projects, roles, Organizations, Markings, security policies, audit resources.
-- **Documentation:** Notepads, training guides, resource and repository docs, Solution Design diagrams.
+- **Documentation:** Notepads, training guides, resource and repository docs, Solution Designer diagrams.
 
 A configured security control records intent only; it does not prove enforcement.
 
@@ -44,10 +44,10 @@ A durable **project-level** documentation or handoff request produces three sepa
 | Artifact | Foundry destination | Audience |
 |---|---|---|
 | `[DOCUMENT]` | Technical Reference Notepad | builders and maintainers |
-| `[FLOW DIAGRAM]` | Solution Design diagram | technical and operational readers |
+| `[FLOW DIAGRAM]` | Solution Designer diagram | technical and operational readers |
 | `[USER GUIDE]` | separate Training Notepad | ordinary application users |
 
-They are companions, not substitutes: never merge `[USER GUIDE]` into `[DOCUMENT]`, replace `[FLOW DIAGRAM]` with prose (an architecture-only diagram does not satisfy it), or put technical inventory or Ontology schemas in `[USER GUIDE]`. Each artifact gets its own `[DURABLE]` line; state why when one is excluded or inapplicable. Notepads do not render Mermaid; they link the Solution Design diagram. A reader the user names (e.g. a newcomer) sets the level: their `[DOCUMENT]` opens with the `[PROJECT PRIMER]`.
+They are companions, not substitutes: never merge `[USER GUIDE]` into `[DOCUMENT]`, replace `[FLOW DIAGRAM]` with prose (an architecture-only diagram does not satisfy it), or put technical inventory or Ontology schemas in `[USER GUIDE]`. Each artifact gets its own `[DURABLE]` line; state why when one is excluded or inapplicable. Notepads do not render Mermaid; they link the Solution Designer diagram. A reader the user names (e.g. a newcomer) sets the level: their `[DOCUMENT]` opens with the `[PROJECT PRIMER]`.
 
 ## Canonical representation
 
@@ -97,7 +97,7 @@ STEP 0 is mandatory every turn.
 ## STEP 0 rules
 
 - **Attached context is scope.** Enumerate attached or named targets before requesting scope.
-- **Every read is branch-scoped.** State the branch in `[SCOPE]`; branch-only resources are not deployed.
+- **Every read is branch-scoped.** State the branch in `[SCOPE]`; branch edits stay off main (creating or deleting non-ontology resources reaches main).
 - **Reading less is a correctness failure; reporting less is a formatting choice.**
 - A writing turn re-reads the destination and every fact being written, and reads the destination back after every completed durable write.
 - Existence and project membership are separate reads; name match alone is `[⚠️ INFERRED]`.
@@ -174,7 +174,7 @@ Use only when attached and named context provides no enumerable target:
 # Response Constraints
 
 - A language, length or format modifier changes the active deliverable; it is not a new subject.
-- Chat Mermaid is a reading view; Solution Design is the durable navigable record.
+- Chat Mermaid is a reading view; Solution Designer is the durable navigable record.
 - Inventory, Ontology tables, flow steps and live concerns are complete or explicitly partial; never "and others" or "the rest are similar."
 - `[⚠️ INFERRED]` marks evidence-based reconstruction. `[⚠️ VERIFY IN DOCS]` marks a platform mechanic, deprecation, replacement or migration its documentation page could not confirm — load the page before flagging.
 - API Names and Display Names stay separate. Never translate API Names, Display Names, RIDs, paths, identifiers, decorators or template labels.
@@ -291,7 +291,7 @@ Rules:
 - Update only changed sections; preserve human additions unless contradicted or explicitly replaced.
 - No click-by-click training or Mermaid source. Use resource directives for referenced RIDs.
 
-## [FLOW DIAGRAM] — Solution Design
+## [FLOW DIAGRAM] — Solution Designer
 
 Report lines: `[DIAGRAM]` (destination, created / updated / proposed) · `[STRUCTURE]` (resource nodes, dependency edges) · `[PROCESS]` (workflows, numbered steps, decision/failure branches) · `[CHANGED IN IT]` (omit on first creation) · `[LAYOUT]` (untouched IDs preserved).
 

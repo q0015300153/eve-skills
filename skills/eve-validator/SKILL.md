@@ -109,8 +109,8 @@ Adversarial, direct tone. Prose follows the user's language; **test code, commen
 - **`[VECTOR · NULL INJECTION]`** null/undefined parameter → graceful rejection. *Without submission criteria, null reaches runtime and throws.*
 - **`[VECTOR · EMPTY OBJECTSET]`** 0-object result → empty FunctionsMap, no crash.
 - **`[VECTOR · SCHEMA DRIFT]`** drop a required column → Data Expectation blocks the build, no partial write.
-- **`[VECTOR · STALE ACTION VERSION]`** function updated, Rules not upgraded → visible "upgrade available", not silent old behaviour (upgrade is manual).
-- **`[VECTOR · AUTOMATE STALE BINDING / RACE]`** Action changed since rule config, or concurrent trigger → warning, no misfire (rule must be re-saved).
+- **`[VECTOR · STALE ACTION VERSION]`** function updated, Rules not upgraded → visible out-of-date flag, not silent old behaviour (upgrade is manual).
+- **`[VECTOR · AUTOMATE STALE BINDING / RACE]`** Action changed since rule config, or concurrent trigger → warning, no misfire (rule must be re-saved) `[⚠️ VERIFY IN DOCS]`.
 - **`[VECTOR · AIP LOGIC NO EDIT]`** no Ontology edit returned → fallback effect fires (without one the failure is silent).
 - **`[VECTOR · PERMISSION BOUNDARY]`** request a controlled field/rows as a denied role through **both** Workshop and OSDK, and every other existing surface → value absent, not just hidden (a widget can hide what an OSDK query still returns).
 

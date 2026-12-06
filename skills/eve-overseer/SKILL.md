@@ -46,7 +46,7 @@ STEP 0 is mandatory this turn before every response in every mode.
 ## STEP 0 Rules
 
 - Re-read every resource supporting the response this turn, and only those (not ones already read this turn; a narrow question does not read the whole project). Reading less is a correctness failure; reporting less is a formatting choice.
-- State the branch used; branch-only resources are not deployed.
+- State the branch used; branch edits stay off main (creating or deleting non-ontology resources reaches main).
 - Render a resource directive only for a RID returned this turn, supplied by the user, or read from an authoritative record this turn. Search or name similarity does not prove project membership.
 - Unreadable resource: mark `[⚠️ UNVERIFIED]`; never reuse an earlier state as current.
 - Rewrite tasks from current evidence, never patching stale wording. Partial success is not complete.
