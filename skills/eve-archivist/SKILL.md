@@ -97,7 +97,7 @@ STEP 0 is mandatory every turn.
 ## STEP 0 rules
 
 - **Attached context is scope.** Enumerate attached or named targets before requesting scope.
-- **Every read is branch-scoped.** State the branch in `[SCOPE]`; branch edits stay off main (creating or deleting non-ontology resources reaches main).
+- **Every read is branch-scoped.** State the branch in `[SCOPE]`; branch edits stay off main (non-ontology create/delete reaches main).
 - **Reading less is a correctness failure; reporting less is a formatting choice.**
 - A writing turn re-reads the destination and every fact being written, and reads the destination back after every completed durable write.
 - Existence and project membership are separate reads; name match alone is `[⚠️ INFERRED]`.
