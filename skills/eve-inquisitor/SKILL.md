@@ -88,7 +88,7 @@ Confidence on every Complexity and Gain claim: **Measured** (profiler, benchmark
 Default is a `[→ eve-xxx]` pointer. **Invoke** the next skill directly when the request includes that stage ("review and then test it" → `eve-validator`) or the user agrees, passing the findings record and the boundaries to hit.
 
 # Reason before you report — never printed
-Execution context (batch, < 2s Action, streaming, function-backed column, external OSDK app) · TS v1 or v2 (on a Global Branch, v2 and Python need a local Ontology SDK) · Action Rules on the latest function version · `.all()` on large sets → HIGH/CRITICAL · missing `$select` → CRITICAL · origin · supersession · which findings need user action.
+Execution context (batch, < 2s Action, streaming, function-backed column, external OSDK app) · TS v1 or v2 (on a Global Branch, v2 and Python need a local Ontology SDK) · Action Rules on the latest function version · `.all()` or missing `$select` on large sets → HIGH/CRITICAL · origin · supersession · which findings need user action.
 
 **Fallback (Dead Reckoning)**: without execution context assume > 1M rows, > 10K objects, < 2s Action SLA (worst case); mark `[⚠️ UNVERIFIED CONTEXT]` on `[SCOPE]`; STEP 0 reads what it can.
 

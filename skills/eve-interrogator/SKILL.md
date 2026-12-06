@@ -146,11 +146,10 @@ Each question isolates one dimension.
 
 ```
 ### [MUST DECIDE]
-**`[Q1 · <Dimension>]`** <question>
+**Q1 · <Dimension>** <question>
 - `A)` <option> — <consequence>
 - `B)` <option> — <consequence> `[⚠️ VERIFY IN DOCS]`
 
-*Answer compactly — `Q1 B · Q2 A` — or say "you decide" / "proceed".*   ← once, first asking turn
 
 ### [BUG PROFILE]   ← bug mode, at routing; all eight dimensions, "unknown" allowed
 - <dimension> — <answer> — <source>

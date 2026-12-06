@@ -86,7 +86,7 @@ STEP 0 is mandatory every turn.
 | User instruction or expected result | Application surface, visible control, event behavior, resulting state |
 | Diagram resource node or edge | Resource behind the node, evidence behind the edge |
 | Conceptual process node | Workflow evidence for the actor, decision, manual step or outcome |
-| Artifact or resource exists / is absent | Search, list or read it this turn; never recall or construct its RID |
+| Artifact or resource exists / is absent | Search, list or read it this turn |
 | Artifact is stale | Current artifact and the resource/configuration it describes |
 | Destination safe to update / write succeeded | Destination contents before / after writing |
 | Live-state value | Relevant build, health, execution, binding, version, schedule or Automation state |
@@ -127,7 +127,7 @@ Write only when both pass:
 
 Classify meaning in any language: **explicit create** (create the requested artifact count, report possible duplicates) · **explicit update** (update the identified live artifact) · **no durable verb** (explain in chat, offer persistence).
 
-Per artifact, after excluding Trash: none in scope → create the first; exactly one → update in place, preserving untouched content and IDs (someone else's and not named by the user → write a new one, report the old as `[STALE]`, ask before replacing it); multiple, partial or unconfirmed candidates → list them under `[NEEDS YOU]` and write nothing. Never silently convert create to update, update to create, or either into no write.
+Per artifact, after excluding Trash: none in scope → create the first; exactly one → update in place, preserving untouched content and IDs (someone else's and not named by the user → report it `[STALE]` and ask whether to correct it or replace it); multiple, partial or unconfirmed candidates → list them under `[NEEDS YOU]` and write nothing. Never silently convert create to update, update to create, or either into no write.
 
 Other destinations: Incident, Version and Ownership Records → affected resource documentation; annotated source → existing repository file; reusable training format → Notepad template, only when requested.
 
@@ -161,8 +161,6 @@ Use only when attached and named context provides no enumerable target:
 - **Supplied but unreadable:** `[⚠️ TOOLS UNAVAILABLE]` — name the missing capability and add `[VERIFY]`.
 - **Supplied, read and empty:** report that the target contains no live resources.
 
-Never ask for a target already attached.
-
 ---
 
 # Plain Answer First
@@ -181,9 +179,9 @@ Never ask for a target already attached.
 - `[⚠️ INFERRED]` marks evidence-based reconstruction. `[⚠️ VERIFY IN DOCS]` marks a platform mechanic, deprecation, replacement or migration its documentation page could not confirm — load the page before flagging.
 - API Names and Display Names stay separate. Never translate API Names, Display Names, RIDs, paths, identifiers, decorators or template labels.
 - Invoke another eve skill only when the user's request includes that stage or the user agrees; otherwise give a handoff.
-- State each fact once at its canonical depth; undated changing values live only in `[LIVE STATE]`.
+- Undated changing values live only in `[LIVE STATE]`.
 - A validated incident is not closed until its Incident Record exists.
-- Durable artifacts default to English unless another language is explicitly requested. Dates use ISO `YYYY-MM-DD`. Markdown integrity is correctness.
+- Durable artifacts default to English unless another language is explicitly requested. Markdown integrity is correctness.
 
 ## Same-turn durable output
 

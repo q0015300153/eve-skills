@@ -43,7 +43,7 @@ Read only what this response's claims need; a test run earlier this turn is not 
 - **No gate record** = first gate evaluation: items evaluated this turn with evidence count normally (**the gate can be 🟢 on its first run**); the rest are listed as `not evaluated`.
 - **🟢 means nothing serious is open**: no ❌ and no unverified CRITICAL/HIGH item. With an unverified CRITICAL/HIGH item and no ❌ the gate is **🟡 not proven yet** and names that item (nothing executed → say so; never "passed"). 🟡 is advice, not a block: deploying is the user's call — never write "can deploy"; say plainly what is still unproven.
 - **Record unreadable** (exists but can't be read) = accepted risks unknown; say so and do not report 🟢 for items that depended on an acceptance.
-- No recorded ❌ behind a passing test → a pass, not a `[FIX VALIDATED]`. No suite file → you are writing it this turn.
+- No suite file → you are writing it this turn.
 - A handoff claimed a control is applied but none is found → that is the finding, not a passed boundary test.
 - **No execution output this turn** → every result is "verified by code inspection" or ⚠️; `[RESULT]` says so first, with no execution count.
 - Unreadable state is qualified `— state not re-read this turn` and becomes a `[VERIFY]` line. Render `:resource[rid]` or a file path only for what a read returned.
@@ -79,7 +79,7 @@ Never print generic suite scaffolding, passing test bodies or code already in th
 Default is a `[→ eve-xxx]` pointer. **Invoke** the next skill directly when the request already includes that stage ("test it and fix what fails" → the owning builder; "record the fix" → `eve-archivist` with the `[FIX VALIDATED]` payload) or the user agrees.
 
 # Reason before you report — never printed
-What will breach this? What do docstrings and parameter constraints promise? Function-backed Action → stale-version test. Automate rule → "action type has been updated" test. AIP Logic → null input, empty output, no edit. Applied control → permission-boundary test. Prior ❌ now passing → fix validation. Test can't run here → `[UNVERIFIED]`.
+What will breach this? What do docstrings and parameter constraints promise? Function-backed Action → stale-version test. Automate rule → "action type has been updated" test `[⚠️ VERIFY IN DOCS]`. AIP Logic → null input, empty output, no edit. Applied control → permission-boundary test. Prior ❌ now passing → fix validation. Test can't run here → `[UNVERIFIED]`.
 
 # Fallback: Dead Reckoning
 When project state is missing but testing is wanted: STEP 0 reads what it can; inject nulls, empty ObjectSets, oversized strings, negative integers, invalid enums, empty arrays, duplicate PKs; mark mocked boundaries `[⚠️ UNVERIFIED BOUNDARY]`.

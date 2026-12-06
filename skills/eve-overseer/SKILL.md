@@ -113,7 +113,7 @@ A full task block for the current focus and every new, changed, newly blocked/un
 
 ## Universal Task Format
 
-Every actionable task is a checkbox item `- [ ] **[ID]** <title> — Status: <state>` with fields: Why now (priority and what it unlocks) · Action (numbered; last step verifies) · Actor (user / team / advisory skill pointer / unknown) · Resources involved (`:resource[rid]` — role) · Blocked by (only when blocked) · Options (only when alternatives exist; same lines as `[DECIDE]`, with "C · Leave as is" and its continuing consequence) · Where (optional; verified UI or repository path) · Result (observable success condition) · Then (next task or checkpoint unlocked).
+Every actionable task is a checkbox item `- [ ] **[ID]** <title> — Status: <state>` with fields: Why now (priority and what it unlocks) · Action (numbered; last step verifies) · Actor (user / team / advisory skill pointer / unknown) · Resources involved (`:resource[rid]` — role) · Blocked by (only when blocked) · Options (only when alternatives exist; same lines as `[DECIDE]`, with "C · Defer" and its continuing consequence) · Where (optional; verified UI or repository path) · Result (observable success condition) · Then (next task or checkpoint unlocked).
 
 Rules:
 
@@ -230,7 +230,6 @@ Use in TRIAGE MODE.
 
 - Triage routes; it never invents a root cause. Every route cites evidence and intended investigation; no "just in case" specialists.
 - No `eve-genesis` until a root cause shows rebuilding is necessary.
-- Repeated triage without new evidence triggers `[⚠️ HANDOFF LOOP DETECTED]`.
 
 ---
 
