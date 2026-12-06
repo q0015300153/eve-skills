@@ -1,6 +1,6 @@
 # EVE Skill Suite — Ecosystem Vitality Engines for Palantir Foundry
 
-8 specialized Claude Code Skills covering the full Foundry project lifecycle — from requirement clarification to build, QA, documentation, ongoing drift monitoring, bug triage, resource cleanup, and data governance. Each skill is self-contained and can be used independently, with no cross-skill dependencies at runtime.
+9 specialized Claude Code Skills covering the full Foundry project lifecycle — from requirement clarification to build, QA, documentation, ongoing drift monitoring, bug triage, resource cleanup, and data governance. Each skill is self-contained and can be used independently, with no cross-skill dependencies at runtime.
 
 **English** | [繁體中文](./README.zh-TW.md)
 
@@ -27,7 +27,7 @@ npx skills add github:q0015300153/eve-skills
 npx skills list
 ```
 
-All 8 `eve-*` skills should appear in the output.
+All 9 `eve-*` skills should appear in the output.
 
 **Update** to the latest version:
 
@@ -63,6 +63,7 @@ Then paste the content of any `skills/<skill-name>/SKILL.md` into your Foundry A
 | `eve-weaver` | Experience Visualization Engine | Weaver: Designs zero-latency UIs across Workshop, Slate, and OSDK (TypeScript v2). **Builds everything module editing can reach** — routing a buildable item into a manual instruction is a defect, not a safe default. The few genuinely manual steps go into an **operator note inside the module**, which contains only what the person clicking can actually tick off; the audit trail (states, latency figures, risks, cleanup candidates) goes into the **module's resource documentation**, where downstream skills can find it. Runs a mandatory **STEP 0 live scan** so a merged proposal is never reported as still awaiting you, and requires explicit confirmation before wiring any field that looks sensitive into the UI. |
 | `eve-validator` | Execution Validation Engine | Validator: Writes extreme test cases and fake data to actively try to "break" your code. Attack vectors include a **permission boundary** test — requesting a protected value as a role that should be denied, through **both Workshop and OSDK**, because a field filtered out of a widget can still come back through a query. Passing tests collapse to a count; failures and **`[UNVERIFIED]`** boundaries are reported in full, because an untested boundary silently reads as a safe one. The deployment gate and every accepted risk live in a **`[GATE RECORD]`** file, not in the chat. Once a regression test confirms a reported bug is fixed, flags it distinctly and hands it to the Archivist. |
 | `eve-archivist` | Encyclopedic Vault Engine | Archivist: Orients newcomers in a project — reads it live and delivers the full inventory, architecture map, Ontology map, and current health in one pass. On request, writes a paired Notepad and Solution Design diagram into Foundry. Also deciphers undocumented code into clear documentation — **annotated code is committed to its repository** — flags existing documentation this pass proves wrong, and defers to official documentation rather than guessing at platform-level facts. The final record-keeper for the debug workflow, preserving the symptom, root cause, fix, and regression test in an `[INCIDENT RECORD]` once a fix is validated. |
+| `eve-tribunal` | Evaluation Verdict Engine | Tribunal: Runs the whole **build → independent judgement → fix** loop in one request. It writes the acceptance criteria first, then hands the change to **read-only reviewer and evaluator sub-agents with a fresh context** — they see only the criteria and the result, never the author's reasoning — verifies every finding itself, fixes what is confirmed, re-judges at most twice, and records one verdict (`READY` · `NOT READY` · `READY WITH OPEN ITEMS`) on the proposal or pull request. A judge's pass is evidence, never approval: merging and publishing stay with you. |
 
 ---
 
@@ -78,6 +79,7 @@ Anything whose entire value is being findable later cannot live in a conversatio
 | `eve-validator` | **`[GATE RECORD]`** → `tests/GATE.md` beside the suite, or the component's resource documentation · test suites → a repository |
 | `eve-archivist` | Resource documentation · a Notepad when a record spans several resources · annotated code → its repository |
 | `eve-inquisitor` | Optimized code → a branch/PR |
+| `eve-tribunal` | **`[TRIBUNAL RECORD]`** → the proposal description or a pull request comment (fallback: resource documentation or a Notepad) · fixes → the branch |
 | `eve-interrogator` | Nothing directly — routes its `[DECISION RECORD]` downstream, and to `eve-archivist` when it must outlive the session |
 | `eve-overseer` | Nothing — read-only |
 
@@ -97,12 +99,34 @@ flowchart TD
     C --> I["Inquisitor<br/>Logic Layer"]
     C --> W["Weaver<br/>Frontend Layer"]
 
-    P --> E["Validator<br/>Adversarial Testing"]
-    I --> E
-    W --> E
+    P --> T["Tribunal<br/>Independent Verdict"]
+    I --> T
+    W --> T
+    T --> E["Validator<br/>Adversarial Testing"]
 
     E --> F["Archivist<br/>Documentation"]
 ```
+
+---
+
+## Harnessed Workflow
+
+The skills above are specialists a person routes between. `eve-tribunal` is the harness: one request runs a fixed loop with independent checks built in, so the human reviewer opens a proposal that has already been judged.
+
+```mermaid
+flowchart LR
+    C["Contract<br/>3–7 checkable criteria"] --> W["Work<br/>build on a branch"]
+    W --> J["Judges<br/>fresh sub-agents, read-only"]
+    J --> R{"Rule<br/>verify each finding"}
+    R -->|confirmed| X["Fix"]
+    X -->|at most 2 rounds| J
+    R -->|nothing left| V["Verdict<br/>ready or not"]
+```
+
+- **Why sub-agents.** A judge that never saw the author's reasoning judges the result, not the intention — something a self-review cannot do. The reviewer and the evaluator run side by side and return only their reports, so the main conversation stays small.
+- **What stays human.** A pass is evidence, never approval: merging, publishing, deleting and permission changes still need you. Each judge is an extra agent run, so the default is 2 judges and 2 fix rounds, and the verdict says how many ran.
+- **What it does not replace.** A deep code or performance audit is still `eve-inquisitor`; adversarial tests and proof that a security control holds are still `eve-validator`. The tribunal is the fast first verdict before either.
+- **No sub-agent tool in the environment?** It runs the same two passes itself and labels the verdict `SELF-CHECKED — not independent`.
 
 ---
 
@@ -157,7 +181,7 @@ Beyond the main build pipeline, the family has two standing guardrails:
 - **Missing context degrades to flagged assumptions, not a stop**: Dead Reckoning applies standard defaults with every assumed value flagged, and never silently assumes state is unchanged.
 - **Authorization is asked once, for a scope.** Building on a branch never needs it; merging, publishing and pinning do — and one instruction such as "merge and publish when done" covers the whole build, instead of being re-requested per resource.
 - **Two distinct kinds of uncertainty**: `[⚠️ INFERRED]` means "a best guess from available evidence"; `[⚠️ VERIFY IN DOCS]` means "the platform mechanic itself isn't confidently known — check official documentation." The family never conflates the two, and never substitutes a guessed step for an honest "verify this yourself."
-- **Plain answer first.** Every reply opens with two things in everyday words, with no bracket labels or RIDs: a bottom line of at most three sentences, and a numbered list of at most three next steps the user can carry out exactly as written. After that the reply stops unless something more is needed: problems (failed, risky, unverified or assumed items are never dropped), the working material a step needs, where created things live, or detail the user asked for. Nothing is listed twice, and a simple question gets the opening alone.
+- **Plain answer first.** Every reply opens with two things in everyday words, with no bracket labels or RIDs: a bottom line of at most two sentences that names the main cause, and a numbered list of at most three next steps the user can carry out exactly as written. After that the reply stops unless something more is needed: problems (worst first, at most five lines; failed, risky, unverified or assumed items are never hidden, and the rest become one "N lesser items" line), the working material a step needs, where created things live, or detail the user asked for. Nothing is listed twice, and a simple question gets the opening alone. The labelled report sections are the format of records; in chat they appear only when the user asks for the details.
 - **Report what needs acting on.** Passing checks become a count, unchanged findings collapse to one line, a rewrite shows changed lines rather than a whole file, and a decision the user already made is never replayed — only its *invalidation* is news. But **brevity never hides a gap**: coverage is stated explicitly, and nothing the user has to act on is ever trimmed to make a report shorter (manual configuration fields and deployment gate evidence are always shown in full).
 - **Actions live in one place.** Anything only the user can do — apply, decide, verify, confirm, redo — appears in a single `[NEEDS YOU]` list, never buried in a findings table or a template. A finding diagnoses; it does not also carry a to-do list.
 - **Sensitive data is never silently exposed**: any field matching a sensitive naming pattern — or previously flagged — requires explicit confirmation before it's wired into anything user-facing, and **is not considered protected until an adversarial test proves the control holds**.
