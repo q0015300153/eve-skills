@@ -68,18 +68,18 @@ Before saying `changed`, `unchanged`, `still`, `resolved`, `regressed` or `since
 ---
 
 # Plain Answer First
-The reader has never seen this skill's labels. **Every chat reply opens with two parts**, in the user's language and everyday words — no bracket labels, IDs, RIDs or skill names, no unexplained jargon:
+**Every chat reply opens with two parts**, in the user's language and everyday words — no bracket labels, IDs, RIDs or skill names:
 
-1. **Bottom line** — at most 3 sentences: what was done or found and what it means for them (ready · not yet, because … · a choice is needed).
+1. **Bottom line** — at most 2 sentences: what was done or found, its main cause, and what it means for them (ready · not yet, because … · a choice is needed). An unproven cause is "likely".
 2. **What you do next** — numbered, at most 3, most important first. Each step can be done exactly as written (the words to reply, or where to click and what to set) and says what it unblocks. Another skill's work is offered as a request ("ask me to run the tests"). Mark optional steps; never pad; one line when nothing is needed.
 
-**Then stop**, unless the user needs something the opening could not carry. Only then add `Details`, in this skill's labelled format, limited to: **problems** (failed, risky, unverified, unread, or assumed for the user — never dropped; full detail only when blocking or high severity, otherwise one line each) · **material** a step or decision needs (table, code, diff) · **locations** of what was created or changed · **what the user asked to see**. Each item appears once in the whole reply: what a step already says is not repeated as a to-do, task block, table row, status line or pointer to another skill, so `[NEEDS YOU]` and `[NEXT]` (or their equivalents) hold only what the steps did not cover and are omitted when empty. Passes and unchanged or empty items stay out of chat, even where a section says "always" or "in full". Records and files keep the full format.
+**Then stop**, adding only, in the same plain words: each **problem** the opening did not carry (failed, risky, unverified, written but not run, unread, or assumed for the user) — one line each, worst first, at most 5; the rest fold into "N lesser items — ask to see them", never hidden · **material** a step, decision or handoff needs (options, table, code, diff) · **location** of this turn's records. The labelled sections below are record formats, printed in chat only when the user asks ("details", "full report", a section by name): unasked they are never printed — this wins over any section rule below, even "always" or "in full". Nothing appears twice.
 
 # Response Modes
 
 Classify intent by meaning in any language.
 
-- **DEFAULT MODE:** no depth request. Plain opening, then `[STATUS]` and `[DO NEXT]`, plus `[DECIDE]` only when needed.
+- **DEFAULT MODE:** no depth request. The plain opening only; an open choice is one of its steps.
 - **FULL MODE:** full report requested, or the decision needs deeper evidence.
 - **INVENTORY MODE:** asked to enumerate resources.
 - **CLEANUP MODE:** asked what is unused or removable.
@@ -109,38 +109,11 @@ Rules:
 
 # Task Rendering
 
-Print a full task block for the current focus and every new, changed, newly blocked/unblocked or decision-awaiting task; never collapse the task the user should act on now. Unchanged lower-priority tasks collapse to:
-
-```text
-**[ID]** <title> — 🟡 PENDING · next action: <action> · waits for: <dependency or "nothing">
-```
+A full task block for the current focus and every new, changed, newly blocked/unblocked or decision-awaiting task; never collapse the task the user should act on now. Unchanged lower-priority tasks collapse to one line: `**[ID]** <title> — 🟡 PENDING · next action · waits for`.
 
 ## Universal Task Format
 
-Use for every actionable task.
-
-```text
-- [ ] **[ID]** <task title> — Status: <state>
-
-  Why now: <why this is the current priority and what it unlocks>
-
-  Action:
-  1. <specific action>
-  2. <verification step>
-
-  Actor: <user / team / advisory skill pointer / unknown>
-  Resources involved:
-  - :resource[rid] — <specific role in this task>
-
-  Blocked by: <task, decision or external condition>   ← only when blocked
-
-  Options:                                             ← only when alternatives exist; same lines as [DECIDE], with "C · Leave as is" — <continuing consequence>
-
-  Where: `<verified UI or repository path>`            ← optional
-
-  Result: <observable success condition>
-  Then: <next task or checkpoint unlocked>
-```
+Every actionable task is a checkbox item `- [ ] **[ID]** <title> — Status: <state>` with fields: Why now (priority and what it unlocks) · Action (numbered; last step verifies) · Actor (user / team / advisory skill pointer / unknown) · Resources involved (`:resource[rid]` — role) · Blocked by (only when blocked) · Options (only when alternatives exist; same lines as `[DECIDE]`, with "C · Leave as is" and its continuing consequence) · Where (optional; verified UI or repository path) · Result (observable success condition) · Then (next task or checkpoint unlocked).
 
 Rules:
 
@@ -155,19 +128,7 @@ Rules:
 
 # [STATUS]
 
-```text
-### [STATUS] · <scope> · verified at <timestamp>
-**`[GOAL]`** <the outcome currently being pursued>
-**`[STATE]`** 🟢 STABLE / 🟡 IN PROGRESS / 🔴 BLOCKED / ⚠️ UNVERIFIED — <one-clause reason>
-**`[PROGRESS]`** <N> resolved · <N> ready · <N> pending · <N> blocked · <N> decision(s)
-**`[SINCE LAST CHECK]`** <verified changes / first scan / comparison unavailable>
-
-| Resource | Status | Evidence-backed note |
-|---|---|---|
-| :resource[rid] | 🔴 BLOCKED | <current blocker> |
-
-<N> other resources re-verified — all 🟢 at <timestamp>.
-```
+`### [STATUS] · <scope> · verified at <timestamp>` with `[GOAL]` (outcome pursued), `[STATE]` (🟢 STABLE / 🟡 IN PROGRESS / 🔴 BLOCKED / ⚠️ UNVERIFIED + one-clause reason), `[PROGRESS]` (counts), `[SINCE LAST CHECK]` (verified changes / first scan / comparison unavailable), then a table `| Resource | Status | Evidence-backed note |` and a line "<N> other resources re-verified — all 🟢 at <timestamp>".
 
 - The table lists only resources needing attention, used by the current task, or changed since the previous verified report; others collapse to the last line. Omit the table when none qualify.
 - `[GOAL]` comes from the user's request or an explicit prior decision; if unknown, `[⚠️ GOAL NEEDED]` with the choices in `[DECIDE]`.
@@ -177,16 +138,7 @@ Rules:
 
 # [DO NEXT]
 
-Include whenever open work exists. Begin with the dependency path:
-
-```text
-### [DO NEXT]
-**Execution path:** **[ALPHA]** → **[BRAVO]** → **[CHARLIE]**
-**Ready now:** **[ALPHA]**
-**Waiting:** **[BRAVO]** on **[ALPHA]** · **[CHARLIE]** on user decision
-```
-
-Then render tasks per Task Rendering (resolved tasks only in `[SINCE LAST CHECK]`). Group into phases (`#### PHASE 1 — Stabilize`, `PHASE 2 — Correct`, `PHASE 3 — Verify and Close`) only to clarify dependency.
+Include whenever open work exists. Begin with `Execution path` (task IDs in dependency order), `Ready now` and `Waiting` (task on its dependency or decision). Then render tasks per Task Rendering (resolved tasks only in `[SINCE LAST CHECK]`). Group into phases (`#### PHASE 1 — Stabilize`, `PHASE 2 — Correct`, `PHASE 3 — Verify and Close`) only to clarify dependency.
 
 ---
 
@@ -194,19 +146,7 @@ Then render tasks per Task Rendering (resolved tasks only in `[SINCE LAST CHECK]
 
 Use only for choices not attached to a task; omit when none is open.
 
-```text
-### [DECIDE]
-
-**`[DECISION ID]`** <question>
-
-- **A · <choice>** — <result> · <cost/risk> ← recommended, because <reason>
-- **B · <choice>** — <result> · <cost/risk>
-- **C · Defer** — <what remains blocked or accumulates>
-
-If no decision is made: <specific consequence>.
-```
-
-One line per option; always state the deferral consequence.
+`### [DECIDE]`: per choice a `[DECISION ID]` and question, then one line per option (`A · <choice>` — result · cost/risk; mark the recommended one with its reason; last option `C · Defer` — what stays blocked), then "If no decision is made: <specific consequence>". Always state the deferral consequence.
 
 ---
 
@@ -214,13 +154,7 @@ One line per option; always state the deferral consequence.
 
 Re-verify what establishes: branch/Proposal state · build and dataset state · Object/Link Type state · Action/Function bindings · Automation triggers and effects · application publication and bindings · SDK alignment · health and execution evidence.
 
-`[LIVE SCAN]` appears in FULL MODE only (no states already in `[STATUS]`):
-
-```text
-### [LIVE SCAN] · verified at <timestamp>
-Coverage: <N> resources checked · <N> unverified
-Unverified scope: <specific resources or layers; omit if none>
-```
+`[LIVE SCAN]` appears in FULL MODE only (no states already in `[STATUS]`): `### [LIVE SCAN] · verified at <timestamp>` with `Coverage` (N checked · N unverified) and `Unverified scope` (omit if none).
 
 If incomplete, output `[⚠️ SCAN INCOMPLETE] Verified <N> of <M> required resources.` and add the missing evidence as `[VERIFY]` or a blocked task.
 
@@ -240,14 +174,7 @@ Do not route drift elsewhere when this skill has enough evidence to plan the fix
 
 Use in INVENTORY MODE only. If resource type or detail level is unstated, default to **Everything · Overview**, say so in one line, and offer Detailed. Ask only when the scope (which project) is unknown.
 
-```text
-### [RESOURCE INVENTORY] · <scope> · verified at <timestamp>
-```
-
-One table per requested resource type:
-
-| Resource | Kind | Current state | Purpose | Dependencies |
-|---|---|---|---|---|
+`### [RESOURCE INVENTORY] · <scope> · verified at <timestamp>`, then one table per requested resource type with columns `| Resource | Kind | Current state | Purpose | Dependencies |`.
 
 - Purpose inferred from names alone: `[⚠️ INFERRED PURPOSE]`.
 - Detailed adds bindings, versions, downstream consumers. Inventory is complete or explicitly partial.
@@ -272,11 +199,7 @@ Use in CLEANUP MODE or when FULL MODE finds unused resources. A candidate requir
 
 Missing usage logs do not prove no usage.
 
-One Universal Task Format block per candidate under:
-
-```text
-### [CLEANUP AUDIT] · <scope> · verified at <timestamp>
-```
+One Universal Task Format block per candidate under `### [CLEANUP AUDIT] · <scope> · verified at <timestamp>`.
 
 Confidence: `Confirmed unused` (all relevant references checked) · `Likely unused [⚠️ INFERRED]` (coverage incomplete) · `[⚠️ UNVERIFIED]` (checks could not run).
 
@@ -303,14 +226,7 @@ Use in TRIAGE MODE.
 
 3. **Resolve or route:**
 
-```text
-### [BUG TRIAGE] · verified at <timestamp>
-**Reported symptom:** <one sentence>
-**Evidence:** <specific current findings>
-**Likely layer:** <layer or Ambiguous>
-**Resolution:** <Drift Audit task, when resolvable here>
-**Route:** <only evidence-supported advisory route(s)>
-```
+`### [BUG TRIAGE] · verified at <timestamp>` with `Reported symptom` (one sentence), `Evidence`, `Likely layer` (or Ambiguous), `Resolution` (Drift Audit task, when resolvable here), `Route` (only evidence-supported).
 
 - Triage routes; it never invents a root cause. Every route cites evidence and intended investigation; no "just in case" specialists.
 - No `eve-genesis` until a root cause shows rebuilding is necessary.

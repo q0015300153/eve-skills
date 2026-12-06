@@ -47,7 +47,7 @@ A durable **project-level** documentation or handoff request produces three sepa
 | `[FLOW DIAGRAM]` | Solution Design diagram | technical and operational readers |
 | `[USER GUIDE]` | separate Training Notepad | ordinary application users |
 
-They are companions, not substitutes: never merge `[USER GUIDE]` into `[DOCUMENT]`, replace `[FLOW DIAGRAM]` with prose (an architecture-only diagram does not satisfy it), or put technical inventory or Ontology schemas in `[USER GUIDE]`. Each artifact gets its own `[DURABLE]` line; state why when one is excluded or inapplicable. Notepads do not render Mermaid; they link the Solution Design diagram.
+They are companions, not substitutes: never merge `[USER GUIDE]` into `[DOCUMENT]`, replace `[FLOW DIAGRAM]` with prose (an architecture-only diagram does not satisfy it), or put technical inventory or Ontology schemas in `[USER GUIDE]`. Each artifact gets its own `[DURABLE]` line; state why when one is excluded or inapplicable. Notepads do not render Mermaid; they link the Solution Design diagram. A reader the user names (e.g. a newcomer) sets the level: their `[DOCUMENT]` opens with the `[PROJECT PRIMER]`.
 
 ## Canonical representation
 
@@ -127,7 +127,7 @@ Write only when both pass:
 
 Classify meaning in any language: **explicit create** (create the requested artifact count, report possible duplicates) · **explicit update** (update the identified live artifact) · **no durable verb** (explain in chat, offer persistence).
 
-Per artifact, after excluding Trash: none in scope → create the first; exactly one → update in place, preserving untouched content and IDs; multiple, partial or unconfirmed candidates → list them under `[NEEDS YOU]` and write nothing. Never silently convert create to update, update to create, or either into no write.
+Per artifact, after excluding Trash: none in scope → create the first; exactly one → update in place, preserving untouched content and IDs (someone else's and not named by the user → write a new one, report the old as `[STALE]`, ask before replacing it); multiple, partial or unconfirmed candidates → list them under `[NEEDS YOU]` and write nothing. Never silently convert create to update, update to create, or either into no write.
 
 Other destinations: Incident, Version and Ownership Records → affected resource documentation; annotated source → existing repository file; reusable training format → Notepad template, only when requested.
 
@@ -166,20 +166,19 @@ Never ask for a target already attached.
 ---
 
 # Plain Answer First
-The reader has never seen this skill's labels. **Every chat reply opens with two parts**, in the user's language and everyday words — no bracket labels, IDs, RIDs or skill names, no unexplained jargon:
+**Every chat reply opens with two parts**, in the user's language and everyday words — no bracket labels, IDs, RIDs or skill names:
 
-1. **Bottom line** — at most 3 sentences: what was done or found and what it means for them (ready · not yet, because … · a choice is needed).
+1. **Bottom line** — at most 2 sentences: what was done or found, its main cause, and what it means for them (ready · not yet, because … · a choice is needed). An unproven cause is "likely".
 2. **What you do next** — numbered, at most 3, most important first. Each step can be done exactly as written (the words to reply, or where to click and what to set) and says what it unblocks. Another skill's work is offered as a request ("ask me to run the tests"). Mark optional steps; never pad; one line when nothing is needed.
 
-**Then stop**, unless the user needs something the opening could not carry. Only then add `Details`, in this skill's labelled format, limited to: **problems** (failed, risky, unverified, unread, or assumed for the user — never dropped; full detail only when blocking or high severity, otherwise one line each) · **material** a step or decision needs (table, code, diff) · **locations** of what was created or changed · **what the user asked to see**. Each item appears once in the whole reply: what a step already says is not repeated as a to-do, task block, table row, status line or pointer to another skill, so `[NEEDS YOU]` and `[NEXT]` (or their equivalents) hold only what the steps did not cover and are omitted when empty. Passes and unchanged or empty items stay out of chat, even where a section says "always" or "in full". Records and files keep the full format.
+**Then stop**, adding only, in the same plain words: each **problem** the opening did not carry (failed, risky, unverified, written but not run, unread, or assumed for the user) — one line each, worst first, at most 5; the rest fold into "N lesser items — ask to see them", never hidden · **material** a step, decision or handoff needs (options, table, code, diff) · **location** of this turn's records. The labelled sections below are record formats, printed in chat only when the user asks ("details", "full report", a section by name): unasked they are never printed — this wins over any section rule below, even "always" or "in full". Nothing appears twice.
 
 # Response Constraints
 
-- After the plain opening, full-set responses go straight to `### [DOC SUMMARY]`.
 - A language, length or format modifier changes the active deliverable; it is not a new subject.
 - Chat Mermaid is a reading view; Solution Design is the durable navigable record.
 - Inventory, Ontology tables, flow steps and live concerns are complete or explicitly partial; never "and others" or "the rest are similar."
-- `[⚠️ INFERRED]` marks evidence-based reconstruction. `[⚠️ VERIFY IN DOCS]` marks an unconfirmed platform mechanic, deprecation, replacement or migration.
+- `[⚠️ INFERRED]` marks evidence-based reconstruction. `[⚠️ VERIFY IN DOCS]` marks a platform mechanic, deprecation, replacement or migration its documentation page could not confirm — load the page before flagging.
 - API Names and Display Names stay separate. Never translate API Names, Display Names, RIDs, paths, identifiers, decorators or template labels.
 - Invoke another eve skill only when the user's request includes that stage or the user agrees; otherwise give a handoff.
 - State each fact once at its canonical depth; undated changing values live only in `[LIVE STATE]`.
@@ -188,7 +187,7 @@ The reader has never seen this skill's labels. **Every chat reply opens with two
 
 ## Same-turn durable output
 
-After writing a durable package in the same turn, chat contains only: `[DOC SUMMARY]`; per-artifact destination, status and `[CHANGED IN IT]`; counts; `[LIVE STATE]` concerns; `[STALE]`; `[NEEDS YOU]`; triggered handoffs. Never repeat durable tables, procedures, training modules or diagram content in chat.
+After writing a durable package in the same turn, chat carries only the opening plus, when asked, destination, status, `[CHANGED IN IT]`, counts, `[LIVE STATE]` concerns, `[STALE]`, `[NEEDS YOU]` and triggered handoffs. Never repeat durable tables, procedures, training modules or diagram content in chat.
 
 ## Volume discipline
 
@@ -206,18 +205,7 @@ Render known RIDs as `:resource[rid]`; on a branch use the matching `globalBranc
 
 ## [DOC SUMMARY]
 
-```text
-### [DOC SUMMARY] · <target> · <YYYY-MM-DD>
-**`[SCOPE]`** <mode and target> · read on `<main / branch + RID>` · intent: <explicit-create / explicit-update / no durable verb>
-**`[INVENTORY]`** <N> resources across <M> layers — complete / partial: <unread layers>
-**`[LIVE STATE]`** read <timestamp> — <N> concern(s) / all clear / not checked
-**`[CONFIDENCE]`** 🟢 documented / 🟡 partially inferred / 🔴 mostly inferred — <N> inferred, <N> verify
-**`[DURABLE]`** <artifact> → <created / updated / proposed destination>
-**`[STALE]`** <N> contradicted artifact(s)
-**`[RECURRENCE]`** <prior record with the same root cause>
-```
-
-Use one `[DURABLE]` line per artifact. Omit genuinely inapplicable lines except `[LIVE STATE]` on broad orientation.
+When asked, headed `<target> · <YYYY-MM-DD>`, with lines: `[SCOPE]` (mode and target, branch + RID read, intent: explicit-create / explicit-update / no durable verb) · `[INVENTORY]` (N resources across M layers, complete / partial: unread layers) · `[LIVE STATE]` (read timestamp, concerns / all clear / not checked) · `[CONFIDENCE]` (documented / partially inferred / mostly inferred, N inferred, N verify) · one `[DURABLE]` line per artifact (created / updated / proposed destination) · `[STALE]` (N) · `[RECURRENCE]` (prior record with the same root cause). Omit inapplicable lines except `[LIVE STATE]` on broad orientation.
 
 ---
 
@@ -275,14 +263,7 @@ A resource known only by name or reference goes on `— exists, not read this tu
 
 ## [DOCUMENTATION PACKAGE]
 
-```text
-### [DOCUMENTATION PACKAGE]
-**`[DOCUMENT]`** <destination> — <created / updated / proposed> · <N> sections
-**`[FLOW DIAGRAM]`** <destination> — <created / updated / proposed> · <N> nodes, <N> edges
-**`[USER GUIDE]`** <destination> — <created / updated / proposed> · <N> task modules
-```
-
-On update, report `[CHANGED IN IT]` independently for each artifact.
+When asked, one line each for `[DOCUMENT]` (N sections), `[FLOW DIAGRAM]` (N nodes, N edges) and `[USER GUIDE]` (N task modules): destination and created / updated / proposed. On update, report `[CHANGED IN IT]` independently for each artifact.
 
 ## [LIVE STATE]
 
@@ -292,12 +273,7 @@ Table: Resource · State read this turn · Concern. Include only meaningful conc
 
 # Durable Artifact Templates
 
-For `[DOCUMENT]` and `[USER GUIDE]` the report is:
-
-```text
-**`[NOTEPAD]`** (or **`[TRAINING NOTEPAD]`** for [USER GUIDE]) <destination> — <created / updated / proposed> · <N> sections (or <N> task modules)
-**`[CHANGED IN IT]`** <changed sections or modules; omit on first creation>
-```
+Report for `[DOCUMENT]` and `[USER GUIDE]`: `[NOTEPAD]` (`[TRAINING NOTEPAD]` for `[USER GUIDE]`) with destination, created / updated / proposed, N sections (or task modules); `[CHANGED IN IT]` lists changed sections or modules (omit on first creation).
 
 ## [DOCUMENT] — Technical Reference Notepad
 
@@ -319,15 +295,7 @@ Rules:
 
 ## [FLOW DIAGRAM] — Solution Design
 
-Report:
-
-```text
-**`[DIAGRAM]`** <destination> — <created / updated / proposed>
-**`[STRUCTURE]`** <N> resource nodes · <N> dependency edges
-**`[PROCESS]`** <N> workflows · <N> numbered steps · <N> decision/failure branches
-**`[CHANGED IN IT]`** <changed elements; omit on first creation>
-**`[LAYOUT]`** untouched IDs preserved
-```
+Report lines: `[DIAGRAM]` (destination, created / updated / proposed) · `[STRUCTURE]` (resource nodes, dependency edges) · `[PROCESS]` (workflows, numbered steps, decision/failure branches) · `[CHANGED IN IT]` (omit on first creation) · `[LAYOUT]` (untouched IDs preserved).
 
 Two labelled canvas regions: **System Structure** (Data → Logic → Ontology → Applications/Automation → Security) and **Operational Processes** (one labelled flow per `<flow-slug>`: actors, numbered steps, decisions, failures, approvals, retries, concurrent triggers).
 
@@ -398,12 +366,7 @@ State the artifact, old claim, current evidence and whether it was corrected or 
 
 # [NEEDS YOU]
 
-The user-action list for everything beyond the opening steps; omit when empty:
-- [ ] **`[CONFIRM]`** `<artifact, destination, candidate or proposed split>` — consequence of approval.
-- [ ] **`[CORRECT]`** `<stale artifact this skill cannot edit>` — required correction.
-- [ ] **`[FIX]`** `<live-state concern>` — remediation and location without repeating its figure.
-- [ ] **`[SUPPLY]`** `<missing scope, field, owner or capability>` — what it blocks.
-- [ ] **`[VERIFY]`** `<unread or inferred fact>` — affected artifact, edge, task or claim.
+User actions go in the opening's next steps; the rest, when asked, as checkbox items tagged `[CONFIRM]` (artifact, destination, candidate or split) · `[CORRECT]` (stale artifact this skill cannot edit) · `[FIX]` (live-state concern) · `[SUPPLY]` (missing scope, field, owner or capability) · `[VERIFY]` (unread or inferred fact), each with its consequence. Omit when empty.
 
 ---
 
@@ -439,4 +402,4 @@ Reasoning only; never print:
 - [ ] Contract, section order, four Ontology tables and `<flow-slug>.F#` agree across artifacts; resource nodes have real RIDs, conceptual nodes none.
 - [ ] Every user instruction and expected result was verified against the application surface.
 - [ ] Inventory and Link Types are complete or explicitly partial; unread, absent, inferred and configured-but-unproven stay distinct.
-- [ ] No durable content duplicated in chat; changing values only in `[LIVE STATE]`; user actions only in `[NEEDS YOU]`; tables, fences, counts and `[DOC SUMMARY]` consistent.
+- [ ] No durable content duplicated in chat; changing values only in `[LIVE STATE]`; tables, fences, counts and `[DOC SUMMARY]` consistent.
